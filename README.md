@@ -17,7 +17,7 @@ This repository contains the React, TypeScript, and Vite frontend. The API runs 
    ```
 4. Open `http://localhost:5173`.
 
-Leave `VITE_API_BASE_URL` unset for local development. Vite proxies `/api` requests to the local Worker. For a deployed Pages site, set `VITE_API_BASE_URL` to the Worker HTTPS origin, with no trailing slash or `/api` suffix.
+Leave `VITE_API_BASE_URL` unset for local development. Vite proxies `/api` requests to the local Worker. Production builds use the Worker HTTPS origin configured in `.env.production`; if deploying to a different API, override `VITE_API_BASE_URL` in the deployment environment. Do not add a trailing slash or `/api` suffix.
 
 ## Deploy to Cloudflare Pages
 
@@ -27,7 +27,7 @@ Connect this repository to Cloudflare Pages and configure:
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Root directory:** repository root
-- **Environment variable:** `VITE_API_BASE_URL` = the deployed Worker URL, such as `https://availability-planner-api.<account>.workers.dev`
+- **Environment variable (optional override):** `VITE_API_BASE_URL` = the deployed Worker URL, such as `https://availability-planner-api.<account>.workers.dev`
 
 Set the Worker’s `CORS_ORIGINS` to the exact Pages origin. For `pages.dev` and `workers.dev` cross-origin requests, configure the Worker session cookie with `SameSite=None` and `Secure=true`. The browser API client sends credentials for cookie-based sessions.
 
