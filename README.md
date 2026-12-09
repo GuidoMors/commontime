@@ -19,6 +19,8 @@ This repository contains the React, TypeScript, and Vite frontend. The API runs 
 
 Leave `VITE_API_BASE_URL` unset for local development. Vite proxies `/api` requests to the local Worker. Production builds use the Worker HTTPS origin configured in `.env.production`; if deploying to a different API, override `VITE_API_BASE_URL` in the deployment environment. Do not add a trailing slash or `/api` suffix.
 
+The production env file is tracked because its API origin is public and is required by automated builds. Do not put secrets in it: Vite includes these values in the browser bundle. Without this origin, login requests go to the static frontend and fail with HTTP 405.
+
 ## Deploy to Cloudflare Pages
 
 Connect this repository to Cloudflare Pages and configure:
