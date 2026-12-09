@@ -36,3 +36,15 @@ Deploying this frontend does not deploy the Worker or migrate data; see the back
 ## Accounts
 
 Signup requires only a username and a 6–128 character password. A one-time recovery key is displayed after signup; save it securely because it is needed to reset a forgotten password and cannot be retrieved later. Existing accounts need a recovery key supplied by the administrator; existing Argon2 accounts can also change to a Worker-compatible password from a preserved session.
+
+## Group calendars
+
+On **Schedule**, search for a username to view their availability, or select **Your schedule** to return to your own. Group member names also open their profiles on this page.
+
+The top half of a calendar slot shows group availability. The bottom half shows scheduled groups, sharing the space when several overlap. Hover over a slot to see each group's name and the members scheduled there; a member booked in another group is unavailable even when the selected group is also scheduled.
+
+Group owners can add members, change the group colour, transfer ownership, or delete the group from its **Group settings** tab.
+
+Owners schedule a group from **Edit schedule** by selecting it in the schedule dropdown. Group schedules support weekly, alternating-week, and specific-week edits. The availability colours reflect the selected week, even when editing a recurring schedule; scheduled groups share the bottom half of each slot. Green means everyone is free, yellow means one person is unavailable, and grey means multiple people are unavailable.
+
+Specific-week schedule edits have a light green border; alternating-week edits have a yellow border. Slot fill colours continue to show availability and group reservations.
