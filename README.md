@@ -29,15 +29,15 @@ Connect this repository to Cloudflare Pages and configure:
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
 - **Root directory:** repository root
-- **Environment variable (optional override):** `VITE_API_BASE_URL` = the deployed Worker URL, such as `https://availability-planner-api.<account>.workers.dev`
+- **Environment variable (optional override):** `VITE_API_BASE_URL` = the API address, `https://commontime-api.voedgoem.app`
 
-Set the Worker’s `CORS_ORIGINS` to the exact Pages origin. For `pages.dev` and `workers.dev` cross-origin requests, configure the Worker session cookie with `SameSite=None` and `Secure=true`. The browser API client sends credentials for cookie-based sessions.
+Set the Worker’s `CORS_ORIGINS` to the exact Pages origin. The site and the API must both be on `voedgoem.app` subdomains, because the login cookie is shared with Voedgoem there. The browser API client sends credentials for cookie-based sessions.
 
 Deploying this frontend does not deploy the Worker or migrate data; see the backend README for those steps.
 
 ## Accounts
 
-Signup requires only a username and a 6–128 character password. A one-time recovery key is displayed after signup; save it securely because it is needed to reset a forgotten password and cannot be retrieved later. Existing accounts need a recovery key supplied by the administrator; existing Argon2 accounts can also change to a Worker-compatible password from a preserved session.
+Accounts are shared with Voedgoem: one username and password, and signing in or out on one site does so on both. Signup requires only a username and a 6–128 character password. A one-time recovery key is displayed after signup; save it securely because it is needed to reset a forgotten password and cannot be retrieved later. An administrator can also supply a recovery key.
 
 ## Group calendars
 
