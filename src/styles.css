@@ -202,5 +202,7 @@
 :root[data-theme="dark"] .schedule-target{color:#d5deea}
 :root[data-theme="dark"] .schedule-target select{background:#293241;border-color:#3a4555;color:#e1e7ef}
 .profile-loading{min-height:80px;color:#8490a3;font-size:12px}
+.week-completion-button.finished{background:#15803d;box-shadow:0 3px 7px #15803d22}
+.week-completion-button.finished span{display:inline;margin:0 0 0 4px;color:#fff;font-size:13px;line-height:1}
 .week-completion-button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:680px){.week-completion-button{margin-left:auto}}
