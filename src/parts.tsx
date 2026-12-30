@@ -33,11 +33,11 @@ export function AwayNotice({ date }: { date: string }) {
 export function WeekBar({ week, setWeek, disabled = false }: { week: string; setWeek: (week: string) => void; disabled?: boolean }) {
   const now = useDutchNow();
   return <div className="wk">
-    <div className="weeks">
+    <div className="weeks"><div className="step">
       <button type="button" className="l" disabled={disabled} aria-label="Previous week" onClick={() => setWeek(addDays(week, -7))}><Icon n="caret-right" /></button>
       <span>{weekLabel(week)}</span>
-      <button type="button" disabled={disabled} aria-label="Next week" onClick={() => setWeek(addDays(week, 7))}><Icon n="caret-right" /></button>
-      {week !== now.week && <button type="button" className="lk" disabled={disabled} onClick={() => setWeek(now.week)}>Go to this week</button>}
+      <button type="button" disabled={disabled} aria-label="Next week" onClick={() => setWeek(addDays(week, 7))}><Icon n="caret-right" /></button></div>
+      {week !== now.week && <button type="button" className="b" disabled={disabled} onClick={() => setWeek(now.week)}>Back to today</button>}
     </div>
     <ZoneNote week={week} />
   </div>;
