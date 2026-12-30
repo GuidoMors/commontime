@@ -21,9 +21,9 @@ export default function SchedulePage({ user, person, setPerson, week, setWeek, e
     <div className="head"><h1>{person ? `${data?.name || person}’s week` : "Your week"}</h1><form className="find" onSubmit={search}><input type="text" aria-label="Username" placeholder="See someone’s week" maxLength={24} value={find} onChange={event => setFind(event.target.value)} /><button className="b">Show</button></form></div>
     <WeekBar week={week} setWeek={setWeek} />
     {error ? <Failed again={again} /> : <>
-      <WeekGrid week={week} loading={loading} free={day => hours(grid[day])} parts={day => [...ownHours(grid, day, changed), ...sessionParts(layers, day)]} />
+      <WeekGrid week={week} loading={loading} finished={!!data?.finished} free={day => hours(grid[day])} parts={day => [...ownHours(grid, day, changed), ...sessionParts(layers, day)]} />
       <Key items={[["can", "Can"], ["", "Cannot"], ...CHANGES]} color={layers[0] && { color: layers[0].color, label: "Session, in the colour of its group" }} />
-      <div className="foot">{person ? <p /> : <p>{data?.finished && <Icon n="check" />} <b>{!data ? "" : data.finished ? "This week is finished." : "This week is not finished yet."}</b> {!data ? "" : data.finished ? "Your groups know they can count on it." : "Your groups cannot tell yet if it is right."}</p>}
+      <div className="foot">{person ? <p /> : <p className={data?.finished ? "fin-text" : ""}>{data?.finished && <Icon n="check" />} <b>{!data ? "" : data.finished ? "This week is finished." : "This week is not finished yet."}</b> {!data ? "" : data.finished ? "Your groups know they can count on it." : "Your groups cannot tell yet if it is right."}</p>}
         {person ? <button type="button" className="b" onClick={() => setPerson("")}>Your own week</button> : <button type="button" className="b solid" onClick={edit}><Icon n="pencil" />Edit schedule</button>}</div>
       {data && <Sessions week={week} layers={layers} none="No sessions this week." />}
     </>}

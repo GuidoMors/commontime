@@ -50,7 +50,7 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
     await send("PUT", `/api/schedule/finished/${week}`, { finished: next });
     setFinished(next);
     if (dirty) again();
-    if (next) say(fromQuest ? "Finished. You can go back to the quest." : "Finished. Your groups can see it.");
+    if (next && fromQuest) say("Finished. You can go back to the quest.");
   });
   const clear = () => {
     const what = scope === "biweekly" ? "all changes to every other week" : `the changes to ${weekLabel(week)}`;
@@ -64,6 +64,8 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
     if (!group) return [...ownHours(grid, day, scope === "weekly" || !data ? {} : scope === "biweekly" ? { biweekly: differs(grid, data.usual) } : { week: differs(grid, data.base), biweekly: changedBy(data.overrides).biweekly }), ...sessionParts(data?.layers ?? [], day)];
     return [...groupHours(data?.people ?? null, day, group.id), ...runs(96, slot => grid[day][slot]).map(({ from, to }) => session(group, from, to))];
   };
+  /** only your own hours of one week can be finished */
+  const own = !group && scope === "week";
   const planned = group ? sessionList([{ ...group, grid }]) : [];
   return <>
     <div className="head"><h1>{group ? `Plan ${group.name}` : "When can you?"}</h1></div>
@@ -75,7 +77,7 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
     {scope === "biweekly" && <p className="hint">These hours come back every other week, counted from this week.</p>}
     {group && <p className="hint">Drag over the hours to plan a session. Drag over a session to remove it.</p>}
     {error ? <Failed again={again} /> : <>
-      <WeekGrid week={week} dated={!!group || scope !== "weekly"} loading={loading} free={day => group ? Array.from({ length: 96 }, (_, slot) => cell(day, slot)).filter(item => item && !item.cannot.length).length / 4 : hours(grid[day])} parts={look}
+      <WeekGrid week={week} dated={!!group || scope !== "weekly"} loading={loading} finished={own && finished} free={day => group ? Array.from({ length: 96 }, (_, slot) => cell(day, slot)).filter(item => item && !item.cannot.length).length / 4 : hours(grid[day])} parts={look}
         edit={fresh && !busy ? { grid, change, blocked: group ? (day, slot) => !!other(day, slot) : undefined } : undefined} />
       {group ? <Key items={GROUP_KEY} color={{ color: group.color, label: "Your session" }} /> : <Key items={[["can", "You can"], ["", "You cannot"], ...CHANGES.filter(([kind]) => scope === "week" || (scope === "biweekly" && kind.startsWith("biweekly")))]} />}
       {group && data?.people && <div className="verdict">{planned.length ? planned.map(s => {
@@ -85,7 +87,7 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
       <div className="foot"><p>{dirty ? <b>Not saved yet.</b> : fresh ? "Everything is saved." : ""}</p>
         {scope !== "weekly" && <button type="button" className="lk" disabled={busy || !fresh} onClick={clear}>{scope === "biweekly" ? "Undo all changes to every other week" : "Undo all changes to this week"}</button>}
         <button type="button" className={`b ${group ? "gold" : "solid"}`} disabled={busy || !dirty} onClick={() => void save()}>{group ? "Plan it" : "Save"}</button>
-        {!group && scope === "week" && <button type="button" className={`b ${finished ? "" : "gold"}`} aria-pressed={finished} title={finished ? "Click when this week is not finished after all" : undefined} disabled={busy || !fresh} onClick={() => void finish()}>{finished ? <><Icon n="check" />Finished</> : "This week is finished"}</button>}</div>
+        {own && <button type="button" className="b fin" role="switch" aria-checked={finished} aria-label="Finished" title={finished ? "Click when this week is not finished after all" : "Click when your hours for this week are right"} disabled={busy || !fresh} onClick={() => void finish()}>{finished ? <><Icon n="check" />Finished</> : <><span className="bx" />Unfinished</>}</button>}</div>
     </>}
   </>;
 }

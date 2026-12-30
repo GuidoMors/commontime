@@ -48,7 +48,7 @@ const place = (from: number, to: number) => ({ left: `${from / 0.96}%`, width: `
 interface Drag { day: number; start: number; from: number; to: number; value: boolean; before: boolean[]; pointer: number }
 
 /** The seven days of a week. With `edit`, hours can be drawn by dragging. */
-export function WeekGrid({ week, dated = true, parts, free, edit, loading = false }: {
+export function WeekGrid({ week, dated = true, parts, free, edit, finished = false, loading = false }: {
   week: string;
   /** false for hours that come back every week */
   dated?: boolean;
@@ -56,6 +56,8 @@ export function WeekGrid({ week, dated = true, parts, free, edit, loading = fals
   /** hours to show behind the day */
   free: (day: number) => number;
   edit?: { grid: Grid; blocked?: (day: number, slot: number) => boolean; change: (day: number, row: boolean[]) => void };
+  /** a yellow frame */
+  finished?: boolean;
   loading?: boolean;
 }) {
   const now = useDutchNow(), today = dated && week === now.week ? now.day : -1, drag = useRef<Drag | null>(null), [shown, setShown] = useState<Drag | null>(null);
@@ -86,7 +88,7 @@ export function WeekGrid({ week, dated = true, parts, free, edit, loading = fals
     if (!keep) edit?.change(d.day, d.before);
     drag.current = null; setShown(null);
   };
-  return <div className={`grid ${edit ? "edit" : ""} ${loading ? "loading" : ""}`} aria-busy={loading}>
+  return <div className={`grid ${finished ? "done" : ""} ${edit ? "edit" : ""} ${loading ? "loading" : ""}`} aria-busy={loading}>
     <div className="corner">Dutch time</div>
     <div className="ax" aria-hidden="true">{Array.from({ length: 13 }, (_, i) => <span key={i} className={i % 3 ? "odd" : ""} style={{ left: `${i / 12 * 100}%` }}>{String(i * 2).padStart(2, "0")}<small>:00</small></span>)}</div>
     {DAYS.map((name, day) => {
