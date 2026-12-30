@@ -44,7 +44,7 @@ Accounts are shared with Voedgoem: one username and password, and signing in or 
 - Every time on the site is **Dutch time**, whatever the device is set to. Somebody whose device is set to another time zone sees a notice.
 - **Schedule** shows your week, or that of somebody else. **Edit schedule** changes it for every week, every other week or only one week. Hours that differ from every week are striped (only this week) or have dots (every other week): mostly white when added, mostly black when removed.
 - **Finished / Unfinished** on *Edit schedule* tells your groups whether your week is right. A finished week has a yellow frame.
-- **Groups** shows when a group can: white is everyone, striped is one person who cannot. Only the owner plans sessions. Only administrators see *New group* and *New folder*, and can drag a group to another folder.
+- **Groups** shows when a group can: white is everyone, striped is one person who cannot. Only the owner plans sessions. Only administrators see *New group* and *New folder*. They can also drag a group to another folder, and remove a folder with the bin next to it; its groups stay.
 - **Admin** puts groups in folders and gives out recovery keys.
 - **Quests of Urchin** arrive by themselves in the folder *Urchin*. Urchin links here with `/?quest=<its group>&week=<Monday>`: the GM then lands on the group, a player on their own hours.
 
