@@ -1,4 +1,4 @@
-# Availability Planner client
+# CommonTime
 
 This repository contains the React, TypeScript, and Vite frontend. The API runs as a Cloudflare Worker and stores data in Cloudflare D1; the frontend does not connect directly to D1.
 
@@ -39,14 +39,15 @@ Deploying this frontend does not deploy the Worker or migrate data; see the back
 
 Accounts are shared with Voedgoem: one username and password, and signing in or out on one site does so on both. Signup requires only a username and a 6–128 character password. A one-time recovery key is displayed after signup; save it securely because it is needed to reset a forgotten password and cannot be retrieved later. An administrator can also supply a recovery key.
 
-## Group calendars
+## How it works
 
-On **Schedule**, search for a username to view their availability, or select **Your schedule** to return to your own. Group member names also open their profiles on this page.
+- Every time on the site is **Dutch time**, whatever the device is set to. Somebody whose device is set to another time zone sees a notice.
+- **Schedule** shows your week, or that of somebody else. **Edit schedule** changes it for every week, every other week or only one week. Hours that differ from every week are striped (only this week) or have dots (every other week): mostly white when added, mostly black when removed.
+- **This week is finished** tells your groups that your week is right.
+- **Groups** shows when a group can: white is everyone, striped is one person who cannot. Only the owner plans sessions. Only administrators see *New group* and *New folder*.
+- **Admin** puts groups in folders and gives out recovery keys.
+- **Quests of Urchin** arrive by themselves in the folder *Urchin*. Urchin links here with `/?quest=<its group>&week=<Monday>`: the GM then lands on the group, a player on their own hours.
 
-The top half of a calendar slot shows group availability. The bottom half shows scheduled groups, sharing the space when several overlap. Hover over a slot to see each group's name and the members scheduled there; a member booked in another group is unavailable even when the selected group is also scheduled.
+The code: `src/App.tsx` (bar and pages), one file for each page, `src/parts.tsx` (the grid and other shared parts), `src/schedule.ts` (all calculations, tested by `node --test --experimental-strip-types src/schedule.test.mjs`).
 
-Group owners can add members, change the group colour, transfer ownership, or delete the group from its **Group settings** tab.
-
-Owners schedule a group from **Edit schedule** by selecting it in the schedule dropdown. Group schedules support weekly, alternating-week, and specific-week edits. The availability colours reflect the selected week, even when editing a recurring schedule; scheduled groups share the bottom half of each slot. Green means everyone is free, yellow means one person is unavailable, and grey means multiple people are unavailable.
-
-Specific-week schedule edits have a light green border; alternating-week edits have a yellow border. Slot fill colours continue to show availability and group reservations.
+The look comes from Urchin: `src/worn.js` gives the borders their worn print, and `src/assets/OFL.txt` is the licence of the title font. This repository is public, so nothing secret from that campaign belongs here.
