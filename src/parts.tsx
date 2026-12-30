@@ -27,7 +27,7 @@ export function AwayNotice({ date }: { date: string }) {
   const here = new Date(dutchMoment(date, 19 * 60)).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   if (here === "19:00") return null;
-  return <div className="say"><Clock /><p><b>Your device is set to another time zone{zone && zone !== ZONE ? ` (${zone.split("/").pop()!.replace(/_/g, " ")})` : ""}.</b> CommonTime always shows Dutch time: 19:00 here is {here} for you.</p></div>;
+  return <div className="say"><Clock /><p><b>Your device is set to another time zone{zone && zone !== ZONE ? ` (${zone.split("/").pop()!.replace(/_/g, " ")})` : ""}.</b> Commontime always shows Dutch time: 19:00 here is {here} for you.</p></div>;
 }
 
 export function WeekBar({ week, setWeek, disabled = false }: { week: string; setWeek: (week: string) => void; disabled?: boolean }) {

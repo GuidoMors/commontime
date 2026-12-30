@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { send, why, type User } from "./api";
-import town from "./assets/town.jpg";
 
 export default function SignIn({ enter }: { enter: (user: User, recoveryKey?: string) => void }) {
   const [mode, setMode] = useState<"login" | "register" | "forgot">("login"), [form, setForm] = useState({ username: "", recoveryKey: "", password: "" });
@@ -17,7 +16,7 @@ export default function SignIn({ enter }: { enter: (user: User, recoveryKey?: st
     setBusy(false);
   };
   const field = (name: keyof typeof form) => ({ value: form[name], onChange: (event: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [name]: event.target.value }) });
-  return <main className="in"><img src={town} alt="" /><h1>CommonTime</h1><p>{mode === "register" ? "Make an account." : mode === "forgot" ? "Choose a new password with your recovery key." : "Find a time that works for everyone."}</p>
+  return <main className="in"><h1>Commontime</h1>{mode !== "login" && <p>{mode === "register" ? "Make an account." : "Choose a new password with your recovery key."}</p>}
     <form onSubmit={submit}>
       <label>Username<input type="text" required minLength={2} maxLength={24} autoComplete="username" {...field("username")} /></label>
       {mode === "forgot" && <label>Recovery key<input type="text" required minLength={16} maxLength={200} autoComplete="one-time-code" {...field("recoveryKey")} /></label>}
@@ -25,7 +24,7 @@ export default function SignIn({ enter }: { enter: (user: User, recoveryKey?: st
       <button className="b solid" disabled={busy}>{busy ? "One moment" : mode === "login" ? "Sign in" : mode === "register" ? "Make account" : "Save password"}</button>
     </form>
     {note && <p className={note.wrong ? "wrong" : "right"} role="alert">{note.text}</p>}
-    <p>{mode === "login" ? "Your Urchin and Voedgoem account works here too." : mode === "register" ? "It works on Urchin and Voedgoem too. A password has at least 6 characters." : "A recovery key works once."}</p>
+    {mode !== "login" && <p>{mode === "register" ? "It works on Urchin and Voedgoem too. A password has at least 6 characters." : "A recovery key works once."}</p>}
     <div className="row">{mode === "login" ? <><button type="button" className="lk" onClick={() => turn("register")}>Make an account</button><button type="button" className="lk" onClick={() => turn("forgot")}>Forgot password</button></> : <button type="button" className="lk" onClick={() => turn("login")}>Back to signing in</button>}</div>
   </main>;
 }

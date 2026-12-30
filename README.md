@@ -1,4 +1,4 @@
-# CommonTime
+# Commontime
 
 This repository contains the React, TypeScript, and Vite frontend. The API runs as a Cloudflare Worker and stores data in Cloudflare D1; the frontend does not connect directly to D1.
 

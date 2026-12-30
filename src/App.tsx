@@ -74,7 +74,7 @@ export default function App() {
   const came = groups?.find(group => group.id === from), gm = came?.owner.id === user.id;
   const pages: [Page, string][] = [["schedule", "Schedule"], ["edit", "Edit schedule"], ["groups", "Groups"], ...(user.isAdmin ? [["admin", "Admin"] as [Page, string]] : [])];
   return <div className="app">
-    <header className="bar"><div className="name">CommonTime</div><nav aria-label="Pages">{pages.map(([value, label]) => <button key={value} type="button" className={value === "admin" ? "ad" : ""} aria-current={page === value ? "page" : undefined} onClick={() => go(value)}>{label}</button>)}</nav><span className="sp" />
+    <header className="bar"><div className="name">Commontime</div><nav aria-label="Pages">{pages.map(([value, label]) => <button key={value} type="button" className={value === "admin" ? "ad" : ""} aria-current={page === value ? "page" : undefined} onClick={() => go(value)}>{label}</button>)}</nav><span className="sp" />
       <div className="zone"><Clock /><div><b>{now.time}</b><span className="sub">Dutch time</span></div></div><div className="me"><span className="nm">{user.username}</span><button type="button" className="lk" onClick={() => void leave()}>Sign out</button></div></header>
     <AwayNotice date={now.date} />
     {came?.quest && <div className="say gold"><p>{gm ? <>You came from <b>{came.name}</b> in Urchin. You are its GM, so you plan the sessions here.</> : <><b>{came.name}</b> in Urchin wants to know when you can play. Fill in your week and press “This week is finished”.</>}</p>{came.quest.link && <a className="b" href={came.quest.link}>Back to the quest</a>}</div>}
