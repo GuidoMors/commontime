@@ -31,27 +31,23 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
   }, [user.id, target, scope, week], e => say(why(e), true));
   const [finished, setFinished] = useState(false);
   useEffect(() => { if (data) { setDraft(null); setFinished(data.finished); } }, [data]);
-  const grid = draft ?? data?.grid ?? emptyGrid(), dirty = !!draft && !!data && fresh && draft.some((row, day) => row.some((value, slot) => value !== data.grid[day][slot]));
+  const grid = draft ?? data?.grid ?? emptyGrid(), drawn = !!draft && !!data && fresh && draft.some((row, day) => row.some((value, slot) => value !== data.grid[day][slot]));
+  /** only your own hours of one week can be finished */
+  const own = !target && scope === "week", switched = own && !!data && fresh && finished !== data.finished, dirty = drawn || switched;
   const state = useRef({ dirty, busy }); state.current = { dirty, busy };
-  const leave = () => !state.current.busy && (!state.current.dirty || window.confirm("These hours are not saved. Leave them?"));
+  const leave = () => !state.current.busy && (!state.current.dirty || window.confirm("Your changes are not saved. Leave them?"));
   useEffect(() => { guard.current = leave; const stay = (event: BeforeUnloadEvent) => { if (state.current.dirty) event.preventDefault(); }; window.addEventListener("beforeunload", stay); return () => { guard.current = () => true; window.removeEventListener("beforeunload", stay); }; }, []);
-  const move = (change: () => void) => { if (!leave()) return; setDraft(null); change(); };
+  const move = (change: () => void) => { if (!leave()) return; setDraft(null); if (data) setFinished(data.finished); change(); };
   const run = async (work: () => Promise<void>) => { setBusy(true); try { await work(); } catch (e) { say(why(e), true); } setBusy(false); };
   const store = async () => {
     const slots = toSlots(grid);
-    if (scope === "weekly") await send("PUT", `${at}/standard`, { slots });
+    if (!drawn) { /* only the switch */ }
+    else if (scope === "weekly") await send("PUT", `${at}/standard`, { slots });
     else if (scope === "biweekly") await (group ? send("PUT", `${at}/biweekly/${week}`, { slots }) : send("PUT", `/api/schedule/biweekly/${week}`, { everyone: slots, groups: [] }));
     else await send("PUT", `${at}/custom/${week}`, { slots });
+    if (switched) await send("PUT", `/api/schedule/finished/${week}`, { finished });
   };
-  const save = () => run(async () => { await store(); again(); say(!group ? "Saved." : group.quest ? "Planned. The quest in Urchin shows it too." : "Planned."); });
-  const finish = () => run(async () => {
-    const next = !finished;
-    if (dirty) await store();
-    await send("PUT", `/api/schedule/finished/${week}`, { finished: next });
-    setFinished(next);
-    if (dirty) again();
-    if (next && fromQuest) say("Finished. You can go back to the quest.");
-  });
+  const save = () => run(async () => { await store(); again(); say(!group ? (fromQuest && own && finished ? "Saved. You can go back to the quest." : "Saved.") : group.quest ? "Planned. The quest in Urchin shows it too." : "Planned."); });
   const clear = () => {
     const what = scope === "biweekly" ? "all changes to every other week" : `the changes to ${weekLabel(week)}`;
     if (!window.confirm(`Undo ${what}${group ? ` for ${group.name}` : ""}? The hours of every week count again.`)) return;
@@ -64,8 +60,6 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
     if (!group) return [...ownHours(grid, day, scope === "weekly" || !data ? {} : scope === "biweekly" ? { biweekly: differs(grid, data.usual) } : { week: differs(grid, data.base), biweekly: changedBy(data.overrides).biweekly }), ...sessionParts(data?.layers ?? [], day)];
     return [...groupHours(data?.people ?? null, day, group.id), ...runs(96, slot => grid[day][slot]).map(({ from, to }) => session(group, from, to))];
   };
-  /** only your own hours of one week can be finished */
-  const own = !group && scope === "week";
   const planned = group ? sessionList([{ ...group, grid }]) : [];
   return <>
     <div className="head"><h1>{group ? `Plan ${group.name}` : "When can you?"}</h1></div>
@@ -87,7 +81,7 @@ export default function EditPage({ user, groups, target, setTarget, week, setWee
       <div className="foot"><p>{dirty ? <b>Not saved yet.</b> : fresh ? "Everything is saved." : ""}</p>
         {scope !== "weekly" && <button type="button" className="lk" disabled={busy || !fresh} onClick={clear}>{scope === "biweekly" ? "Undo all changes to every other week" : "Undo all changes to this week"}</button>}
         <button type="button" className={`b ${group ? "gold" : "solid"}`} disabled={busy || !dirty} onClick={() => void save()}>{group ? "Plan it" : "Save"}</button>
-        {own && <button type="button" className="b fin" role="switch" aria-checked={finished} aria-label="Finished" title={finished ? "Click when this week is not finished after all" : "Click when your hours for this week are right"} disabled={busy || !fresh} onClick={() => void finish()}>{finished ? <><Icon n="check" />Finished</> : <><span className="bx" />Unfinished</>}</button>}</div>
+        {own && <button type="button" className="b fin" role="switch" aria-checked={finished} aria-label="Finished" title={finished ? "Click when this week is not finished after all" : "Click when your hours for this week are right"} disabled={busy || !fresh} onClick={() => setFinished(!finished)}>{finished ? <><Icon n="check" />Finished</> : <><span className="bx" />Unfinished</>}</button>}</div>
     </>}
   </>;
 }
